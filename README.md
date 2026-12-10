@@ -21,6 +21,14 @@ Windows · macOS · Linux &nbsp;·&nbsp; Java included &nbsp;·&nbsp; English ·
 
 ---
 
+## New in Kubo 1.8
+
+Open an nginx or sshd configuration in Files to see what it controls, check it against the server and apply a change. The SSH guard checks whether your account could still sign in through the port the server sees, including behind NAT.
+
+![Configuration workbench showing nginx listeners and missing upstreams](images/config-workbench.png)
+
+The Servers screen brings SSH links and WireGuard bridges into one map. Files also reads shell scripts step by step and opens archives so you can extract individual files.
+
 ## Why Kubo
 
 Most server tools give you tables. A table lists port 4444 between port 443 and port 5432, and you have to know
