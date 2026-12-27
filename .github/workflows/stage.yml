@@ -1,0 +1,82 @@
+name: Stage release packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing draft and source tag (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: Lightminedust/kubo-app
+      TARGET: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download successful builds of the tagged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" -R "$TARGET" --json isDraft -q .isDraft)" = true
+          commit=$(gh api "repos/$SOURCE/commits/$TAG" -q .sha)
+          for workflow in ci.yml macos-release.yml; do
+            id=$(gh run list -R "$SOURCE" --workflow "$workflow" --commit "$commit" --event push --status success \
+              --json databaseId,headBranch | jq -er --arg tag "$TAG" 'map(select(.headBranch==$tag))[0].databaseId')
+            gh run download "$id" -R "$SOURCE" -p 'Kubo-*' -D packages
+          done
+
+      - name: Check all eight packages and the shared application jar
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=${TAG#v}
+          mkdir upload
+          for os in windows linux macos-aarch64 macos-x86_64; do
+            (
+              cd "packages/Kubo-$os"
+              sums="SHA256SUMS-$os.txt"
+              case "$os" in
+                windows) files=("Kubo-$version.msi" Kubo-Setup.exe Kubo-windows-portable.zip) ;;
+                linux) files=("kubo_${version}_amd64.deb" "kubo-$version-1.x86_64.rpm" Kubo-linux-x86_64.tar.gz) ;;
+                *) files=("Kubo-$os.dmg") ;;
+              esac
+              for file in "${files[@]}"; do
+                hash=$(sha256sum "$file" | cut -d' ' -f1)
+                grep -Fx "$hash  $file" "$sums" || grep -Fx "$hash *$file" "$sums"
+              done
+              cp "$sums" "${files[@]}" ../../upload/
+            )
+          done
+          jar="app-$version.jar"
+          hash=$(unzip -p upload/Kubo-windows-portable.zip "Kubo/app/$jar" | sha256sum | cut -d' ' -f1)
+          test "$hash" = "$(tar -xOzf upload/Kubo-linux-x86_64.tar.gz "Kubo/lib/app/$jar" | sha256sum | cut -d' ' -f1)"
+          for sums in upload/SHA256SUMS-*.txt; do
+            grep -Fx "$hash  $jar" "$sums" || grep -Fx "$hash *$jar" "$sums"
+          done
+
+      - name: Add missing assets to the draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$TARGET" --json assets,isDraft > draft.json
+          jq -e .isDraft draft.json
+          for path in upload/*; do
+            name=$(basename "$path")
+            digest="sha256:$(sha256sum "$path" | cut -d' ' -f1)"
+            existing=$(jq -r --arg n "$name" '.assets[] | select(.name==$n) | .digest' draft.json)
+            if [[ -n "$existing" ]]; then
+              test "$existing" = "$digest"
+            else
+              gh release upload "$TAG" -R "$TARGET" "$path"
+            fi
+          done
