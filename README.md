@@ -21,13 +21,20 @@ Windows · macOS · Linux &nbsp;·&nbsp; Java included &nbsp;·&nbsp; English ·
 
 ---
 
-## New in Kubo 1.8
+## New in Kubo 2.0.0
 
-Open an nginx or sshd configuration in Files to see what it controls, check it against the server and apply a change. The SSH guard checks whether your account could still sign in through the port the server sees, including behind NAT.
+Select a port to see which programs call it, where requests go next and how much traffic they carry.
+Open a Docker Compose project to edit ports, volumes or environment variables on the diagram.
+Before applying changes, review the diff and see which containers will restart.
 
-![Configuration workbench showing nginx listeners and missing upstreams](images/config-workbench.png)
+![Docker Compose project with container dependencies and published ports](images/docker-project.png)
 
-The Servers screen brings SSH links and WireGuard bridges into one map. Files also reads shell scripts step by step and opens archives so you can extract individual files.
+- **Databases.** Explore PostgreSQL, MySQL, MariaDB, MongoDB and Redis. Follow relationships between tables, run queries and transfer data.
+- **Access.** Trace a key or token to its owner and see who else can read it. Limit a guest's SSH key to a command, a port or a date.
+- **Git.** Connect a server to GitHub, review changes, commit, push and merge branches.
+- **SSH.** Kubo keeps your windows open while it reconnects. It won't automatically replay commands that change the server.
+
+[Download 2.0.0](https://github.com/Lightminedust/Kubo/releases/tag/v2.0.0) · [Nouveautés en français](https://github.com/Lightminedust/kubo-app/blob/v2.0.0/app/src/main/resources/com/kubo/library/fr/news.txt)
 
 ## Why Kubo
 
@@ -53,7 +60,7 @@ Kubo runs on your computer and sends ordinary Linux commands through SSH: `ss`, 
 
 Kubo is not an antivirus. It shows what the server says, in a way that makes the wrong thing hard to miss.
 
-<img src="images/network-port-map.png" alt="Kubo port map with an exposed database and a backdoor port in red" width="49%"> <img src="images/firewall.png" alt="Kubo firewall view: UFW rules drawn against the programs that listen behind them" width="49%">
+<img src="images/network-port.png" alt="Traffic and dependencies of a single port" width="49%"> <img src="images/firewall.png" alt="Kubo firewall view: UFW rules drawn against the programs that listen behind them" width="49%">
 
 - **A database open to the internet.** MongoDB, PostgreSQL, MySQL, Redis, Elasticsearch and others are flagged the
   moment they listen on a public address, including when Docker publishes them past the firewall.
@@ -87,12 +94,12 @@ Kubo is not an antivirus. It shows what the server says, in a way that makes the
 
 ## Everything on one server
 
-<img src="images/health-check.png" alt="Kubo health board: disks, services, apps, tasks, sign-ins, exposure and updates, each with its fix" width="92%">
+<img src="images/server-overview.png" alt="Server health, resources and applications" width="92%">
 
 | Screen | What it does |
 | --- | --- |
-| **Health** | Every check on one board, each with what it measured and the button that fixes it |
-| **Server** | OS, CPU, memory, disks, load and network, live |
+| **Server** | Health checks, CPU, memory, disks, RAID, load and changes since your last visit |
+| **Keys and tokens** | Owners, permissions and access to server credentials |
 | **Network** | Port map, firewall, connections, Nginx sites and new sites, fail2ban bans, certificates, route diagnosis |
 | **Users** | Accounts, SSH keys, sudo rules, groups, sign-in history, failed attempts, sshd settings |
 | **Docker** | Containers, networks, images, volumes, Compose stacks, logs, a shell inside a container |
@@ -101,13 +108,15 @@ Kubo is not an antivirus. It shows what the server says, in a way that makes the
 | **Tasks** | cron and systemd timers on a timeline, with missed and failed runs |
 | **Files** | The whole filesystem as a tree, editor, permissions, drag and drop upload, download |
 | **Packages** | apt updates, security first, every change simulated before it runs |
-| **Redis**, **Databases** | Keys, memory, slow queries; PostgreSQL and MySQL sizes, sessions and slow queries |
-| **GitHub** | Git repositories on the server: pull, branches, history graph, clone with a deploy key |
+| **Databases** | PostgreSQL, MySQL, MariaDB, MongoDB and Redis, including databases in containers and on remote hosts |
+| **GitHub** | Review local changes, commit, push, pull, merge and explore the history graph |
 | **Kubernetes**, **Machines** | kubectl, k3s or microk8s workloads; Proxmox and libvirt virtual machines |
 | **Shell** | A terminal that logs what it sends. `nano`, `htop`, `tail -f` open as Kubo screens |
 
-<img src="images/docker-networks.png" alt="Kubo Docker networks: containers on each network, their published ports and mounts" width="49%"> <img src="images/nginx-route.png" alt="Kubo Nginx route: from domain to program, with the failing upstream in red" width="49%">
+<img src="images/docker-map.png" alt="Kubo Docker networks: containers on each network, their published ports and mounts" width="49%"> <img src="images/nginx-route.png" alt="Kubo Nginx route: from domain to program, with the failing upstream in red" width="49%">
 <img src="images/services.png" alt="Kubo systemd services sorted by state" width="49%"> <img src="images/file-manager.png" alt="Kubo file manager showing the server's folders as a tree" width="49%">
+
+<img src="images/databases-map.png" alt="Databases and connected applications" width="49%"> <img src="images/github-map.png" alt="Git repositories with changes to commit, push or pull" width="49%">
 
 ---
 
@@ -134,11 +143,11 @@ Kubo holds SSH access to your server. It is built to deserve it.
 
 | System | File |
 | --- | --- |
-| Windows 10, 11 | `Kubo-Setup.exe`, `Kubo-x.y.z.msi`, or `Kubo-windows-portable.zip` |
+| Windows 10, 11 | `Kubo-Setup.exe`, `Kubo-2.0.0.msi`, or `Kubo-windows-portable.zip` |
 | macOS Apple Silicon | `Kubo-macos-aarch64.dmg` |
 | macOS Intel | `Kubo-macos-x86_64.dmg` |
-| Debian, Ubuntu, Mint | `kubo_x.y.z_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma, openSUSE | `kubo-x.y.z-1.x86_64.rpm` |
+| Debian, Ubuntu, Mint | `kubo_2.0.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma, openSUSE | `kubo-2.0.0-1.x86_64.rpm` |
 | Any Linux desktop | `Kubo-linux-x86_64.tar.gz` |
 
 All on the **[releases page](https://github.com/Lightminedust/Kubo/releases/latest)**. Java is included.
@@ -178,8 +187,8 @@ databases, unexpected connections, accounts without a password, unsafe sudo rule
 does not scan files.
 
 **Does Kubo send my data anywhere?**
-No. The only connections are SSH to your server and the GitHub release check. Everything Kubo keeps is on your
-computer, encrypted.
+Kubo connects to your server over SSH. It checks GitHub for updates unless you disable that option.
+Downloads require approval. Opening My GitHub uses your local GitHub CLI to fetch account data.
 
 **Does it work with Docker, Nginx, pm2, systemd, UFW?**
 Yes. Also firewalld, nftables, iptables, fail2ban, Let's Encrypt certificates, cron, Redis, PostgreSQL, MySQL,
