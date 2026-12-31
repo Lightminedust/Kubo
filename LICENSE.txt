@@ -37,7 +37,8 @@ You may not, in whole or in part:
       access.
 
 All rights not expressly granted to you are reserved by Gemmie. The source code
-of the Software is not distributed and remains the exclusive property of Gemmie.
+is published for reading only; no right to use, copy, modify or redistribute it
+is granted. It remains the exclusive property of Gemmie.
 
 
 3. HOW THE SOFTWARE WORKS
