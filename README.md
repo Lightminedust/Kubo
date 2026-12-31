@@ -21,20 +21,15 @@ Windows · macOS · Linux &nbsp;·&nbsp; Java included &nbsp;·&nbsp; English ·
 
 ---
 
-## New in Kubo 2.0.0
+## New in Kubo 2.1.0
 
-Select a port to see which programs call it, where requests go next and how much traffic they carry.
-Open a Docker Compose project to edit ports, volumes or environment variables on the diagram.
-Before applying changes, review the diff and see which containers will restart.
+- **A desktop.** Once connected, Kubo opens on the time, the machine, what there is to do and every screen one
+  click away. Thirteen backgrounds, or a picture of yours: each one is a theme that every window wears.
+- **Pageant.** Kubo signs in with the keys Pageant holds, and never has the key itself.
 
-![Docker Compose project with container dependencies and published ports](images/docker-project.png)
+![The Kubo desktop: the machine, what there is to do, and every screen](images/desktop.png)
 
-- **Databases.** Explore PostgreSQL, MySQL, MariaDB, MongoDB and Redis. Follow relationships between tables, run queries and transfer data.
-- **Access.** Trace a key or token to its owner and see who else can read it. Limit a guest's SSH key to a command, a port or a date.
-- **Git.** Connect a server to GitHub, review changes, commit, push and merge branches.
-- **SSH.** Kubo keeps your windows open while it reconnects. It won't automatically replay commands that change the server.
-
-[Download 2.0.0](https://github.com/Lightminedust/Kubo/releases/tag/v2.0.0) · [Nouveautés en français](https://github.com/Lightminedust/kubo-app/blob/v2.0.0/app/src/main/resources/com/kubo/library/fr/news.txt)
+[Download 2.1.0](https://github.com/Lightminedust/Kubo/releases/tag/v2.1.0) · [Nouveautés en français](https://github.com/Lightminedust/kubo-app/blob/v2.1.0/app/src/main/resources/com/kubo/library/fr/news.txt)
 
 ## Why Kubo
 
@@ -143,17 +138,17 @@ Kubo holds SSH access to your server. It is built to deserve it.
 
 | System | File |
 | --- | --- |
-| Windows 10, 11 | `Kubo-Setup.exe`, `Kubo-2.0.0.msi`, or `Kubo-windows-portable.zip` |
+| Windows 10, 11 | `Kubo-Setup.exe`, `Kubo-2.1.0.msi`, or `Kubo-windows-portable.zip` |
 | macOS Apple Silicon | `Kubo-macos-aarch64.dmg` |
 | macOS Intel | `Kubo-macos-x86_64.dmg` |
-| Debian, Ubuntu, Mint | `kubo_2.0.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma, openSUSE | `kubo-2.0.0-1.x86_64.rpm` |
+| Debian, Ubuntu, Mint | `kubo_2.1.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma, openSUSE | `kubo-2.1.0-1.x86_64.rpm` |
 | Any Linux desktop | `Kubo-linux-x86_64.tar.gz` |
 
 All on the **[releases page](https://github.com/Lightminedust/Kubo/releases/latest)**. Java is included.
 The Windows installer and the macOS packages are not signed yet: on Windows choose **More info → Run anyway**.
 
-Then type `user@host`, pick a password or a private key (OpenSSH, PEM or PuTTY `.ppk`), and connect.
+Then type `user@host`, pick a password, a private key (OpenSSH, PEM or PuTTY `.ppk`) or a key held by Pageant, and connect.
 
 **The server:** any mainstream Linux with SSH: Debian, Ubuntu, Raspberry Pi OS, RHEL, Rocky, Alma, Fedora, Arch,
 openSUSE. The Packages screen needs apt.
